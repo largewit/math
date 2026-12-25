@@ -1,0 +1,17 @@
+trace family: 65535 cases with Z = 0, 196608 with Z != 0
+Z=0  c=0 max 64 weight 64: B=0 C=1 E=1 J=0 Z=0 u=t^54 v=0
+Z=0  c=1 max 64 weight 64: B=0 C=0 E=1 J=1 Z=0 u=1 v=t^43
+Z=0  c=2 max 64 weight 64: B=0 C=0 E=1 J=t^9 Z=0 u=t^6 v=t^54
+Z=0  c=3 max 64 weight 64: B=0 C=t^6 E=1 J=t^45 Z=0 u=t^31 v=t^13
+Z=0  c=4 max 64 weight 64: B=0 C=0 E=1 J=t^27 Z=0 u=t^26 v=t^24
+Z=0  c=5 max 64 weight 64: B=0 C=1 E=1 J=t^54 Z=0 u=t^45 v=t^18
+Z=0  c=6 max 64 weight 64: B=0 C=t^27 E=1 J=t^18 Z=0 u=t^6 v=t^54
+Z=0  c=7 max 64 weight 64: B=1 C=0 E=1 J=t^54 Z=0 u=t^18 v=t^27
+Z!=0 c=0 max 84 weight 54: B=t^1 C=0 E=0 J=t^18 Z=t^42 u=0 v=0
+Z!=0 c=1 max 84 weight 54: B=t^30 C=t^61 E=1 J=t^27 Z=t^42 u=t^26 v=t^42
+Z!=0 c=2 max 84 weight 54: B=t^12 C=t^49 E=1 J=1 Z=t^21 u=t^53 v=t^29
+Z!=0 c=3 max 76 weight 58: B=t^13 C=t^61 E=1 J=t^9 Z=1 u=t^20 v=t^6
+Z!=0 c=4 max 84 weight 54: B=t^39 C=t^46 E=1 J=t^9 Z=1 u=t^15 v=t^20
+Z!=0 c=5 max 76 weight 58: B=t^2 C=0 E=1 J=t^54 Z=t^21 u=t^18 v=t^9
+Z!=0 c=6 max 76 weight 58: B=t^2 C=t^14 E=1 J=t^54 Z=t^42 u=t^30 v=t^12
+Z!=0 c=7 max 76 weight 58: B=t^7 C=t^1 E=1 J=t^18 Z=t^42 u=t^1 v=t^10

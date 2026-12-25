@@ -1,0 +1,155 @@
+Constructions for the five codes
+Largewit Research, 24 December 2026
+
+Conventions: a generator matrix has k rows and n columns; entries are digits 0..q-1.
+For GF(4) the digit d = a + 2b stands for a + b*x with x^2 = x + 1. Each .g (GAP) and
+.m (Magma) file defines the field explicitly. SHA256SUMS lists the digest of each JSON.
+
+
+Text in this part is Astra's, lightly reformatted: its formulas were written in LaTeX and are
+given here in plain text. Nothing has been added.
+
+## The three binary optimal codes, from one set of 245 points
+
+The main binary construction has two stages. First find a longer set with a very small
+maximum nonprincipal character sum. Then change its length while retaining a bound on that
+maximum. This permits an orbit search even when the *final* length is not a sum of the
+chosen orbit sizes.
+
+Write w_B(u) = #{x in B : u·x = 1} for a binary column set B inside GF(2)^k minus zero, and
+H_a = {x : a·x = 1}. Switch to the symmetric difference S = B Δ H_a for a ≠ 0. Then
+
+    |S|    = |B| + 2^(k−1) − 2·w_B(a)
+    w_S(a) = 2^(k−1) − w_B(a)
+    w_S(u) = 2^(k−2) − w_B(a) + w_B(u+a)     for 0 ≠ u ≠ a
+
+Indeed two different affine sections H_u, H_a intersect in 2^(k−2) points. Equivalently,
+add the linear function a·x to the Boolean indicator of B modulo two: this translates its
+Walsh spectrum. For a bound d_B on the weights of B, the switched set has distance at least
+min(2^(k−1), 2^(k−2) + d_B) − w_B(a). This is the switching rule used here, not a claim of
+priority for the Walsh identity.
+
+**Exact recipe.** Let F = GF(8), α³ = α + 1; digits encode the coefficients of 1, α, α² as
+low-to-high bits (so α = 2). Identify (x,y,z) in F³ with nine bits, least significant first
+in the integer x + 8y + 64z. Use the following seed triples:
+
+* (0,1,z) and (1,0,z) for z in {0,1,3,5,7};
+* (1,1,1);
+* (1,2,z) for z in {2,3,4};
+* (1,3,z) for z in {0,1,2,5,6}.
+
+Close under simultaneous squaring and (x,y,z) → (cx, cy, c⁻¹z) for every c in F*. The group
+of order 21 gives |B| = 245. The switch uses
+
+    H_a = {(x,y,z) : Tr_{F/GF(2)}(α²x + αy + z) = 1}
+
+Using the 511 nonzero binary linear forms, the enumerated weights of B (weight:count) are
+120:385, 128:98, 136:7, 144:21. Here w_B(a) = 144. Thus S has size 245 + 256 − 288 = 213
+and distance at least 128 − 144 + 120 = 104. Its weights are 104:385, 112:99, 120:7,
+128:20. Put its columns in increasing integer order.
+
+**Two more optimal lengths.** Delete all the nonzero points in one of the following binary
+subspaces of S ∪ {0}, starting afresh from S each time:
+
+| deleted span (integer generators) | deleted points | length | distance at least |
+|---|---|---|---|
+| span of 1, 24 | 1, 24, 25 | 210 | 102 |
+| span of 1, 24, 366 | 1, 24, 25, 366, 367, 374, 375 | 206 | 100 |
+
+A linear form takes the value one on either zero or 2^(r−1) points of an r-dimensional
+binary subspace. This proves the indicated losses of at most 2 and 4. So one recipe meets
+three separate supplied upper bounds.
+
+**Discovery.** The first solution for 206 was actually independent, a 14-orbit union under
+a linear group of order 20. It has 285 words of weight 100, versus 327 in the deletion
+construction; these cannot be equivalent.
+
+## The quaternary optimal code [176,6,128]
+
+For the **quaternary [176,6,128]** optimum this search used two generators of orders 4
+and 8, the second semilinear, generating a projective group of order 32. It has 58 point
+orbits. The selected eight have sizes 32, 32, 32, 32, 16, 16, 8, 8. The nonzero message
+weights up to scalar are 128:781, 136:512, 144:40, 152:32; their counts sum to
+(4^6 − 1)/3 = 1365. Thus the largest hyperplane intersection is 48.
+
+* Generator: `0100000010000001000001100000110000011`
+* Generator: `1123000011000002000003200003320111332`
+* Orbits: `32:000001` `32:101001` `32:010001` `32:111201` `16:200010` `16:300100`
+  `8:022010` `8:002010`
+
+The group data encode a generator as a digit e followed by a k-by-k matrix A in
+**column-major** order. It maps x to A(x^(p^e)) entrywise in characteristic p, then scales
+the last nonzero entry to 1. Concatenate the listed seed orbits, including repeats (sizes
+before colons), in the indicated order. Within an orbit use breadth-first order with
+generators as given.
+
+## [192,36,64] and its family
+
+Let F = GF(2)[θ]/(θ⁶ + θ + 1). Put α = θ⁹, ω = θ²¹, of orders 7 and 3 respectively. Write
+T_m for the absolute trace of GF(2^m). For i = 0,1,2 set
+
+    h = (1, α, α³),   L = (u, v, u+v)
+
+The basic 189 coordinates, indexed by (i,x) in {0,1,2} × F*, are
+
+    f_i(x) = c_i + T_6(L_i·x + B·x³ + C·x⁵ + h_i·E·x¹³)
+                 + T_3(h_i⁴·J·x⁹) + T_2(ω^i·Z·x²¹)
+
+The five variables u, v, B, C, E range independently over F and J ranges over GF(8). The
+two shorter traces make sense because the powers 9 and 21 are the two relative norms. These
+are binary-linear functions of the **parameters**, not necessarily of x.
+
+* For 0 ≤ t ≤ 3 take Z = 0, let the first t entries of c be free and the rest zero, and
+  append just the first t entries of c. Result: [189+t, 33+t, 64].
+* For dimension 37, let c be arbitrary and Z = z in GF(2). Append (c_0+z, c_1+z, c_2+z) and
+  nine copies of z. Length 201.
+* For dimension 38, let c be arbitrary, Z = z + ω·w with z,w in GF(2), a = (z,w,z+w),
+  p = c_0+c_1+c_2. Append c+a, two copies of p, and four copies of a. Length 206.
+
+**A small character-sum certificate, independent of `check`.** Temporarily include the
+three points x = 0, giving length 192. For fixed B, C, J, E, Z, remove the constant and
+linear terms from f_i and call the result g_i. Write
+
+    W_i(b) = sum over x in F of (−1)^(g_i(x) + T_6(b·x))
+
+For b_0 = u, b_1 = v, b_2 = u+v the weight is 96 − ½·sum_i (−1)^(c_i)·W_i(b_i). For the
+non-affine parameter choices (at least one of B, C, J, E, Z nonzero), the maxima of the
+signed sum are, with columns in order c_0 + 2c_1 + 4c_2 = 0 … 7:
+
+| case | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Z = 0 | 64 | 64 | 64 | 64 | 64 | 64 | 64 | 64 |
+| Z ≠ 0 | 84 | 84 | 84 | 76 | 84 | 76 | 76 | 76 |
+
+This is a finite calculation, not a conjectural estimate. Since 13 is coprime to 63 we can
+normalize E ≠ 0 to 1 by x → λx on all three blocks: B, C, J, Z are multiplied by λ³, λ⁵,
+λ⁹, λ²¹, bijectively in their fields. It thus suffices to loop over E = 0,1, all 8·64²
+choices of J, B, C, and four Z's. For each case take three 64-point Walsh transforms, then
+maximize over two frequency indices and their XOR. Purely affine parameters are handled
+separately: a nonzero L is nonzero in at least two blocks, each contributing 32, and a
+nonzero constant alone contributes at least 64.
+
+Thus when Z = 0 the weight at length 192 is at least 64 for every nonzero message, and it
+is **exactly** 64 for some message in each class c. Removing the origins subtracts
+r = wt(c). This gives the first four cases immediately. When Z ≠ 0 the 189-part contributes
+at least 54 − r for r ≤ 1 and 58 − r otherwise. For dimension 37 the tail contributes
+12 − r. For dimension 38 it contributes 8 + wt(c+a) + 2(r mod 2); use wt(a) = 2 and
+wt(c+a) ≥ |r−2|. These lower bounds sum to at least 64 in all cases.
+
+End of Astra's text.
+
+## Our checks
+
+The six lengths of this family, with the 22 December snapshot lower bound for comparison:
+189/33, 190/34, 191/35, 192/36, 201/37 and 206/38, all at distance 64, against a snapshot
+lower bound of 60 (61 at length 206). Each distance is exact: two separately written
+programs enumerate every codeword and agree. Words of weight 64: 135,702 (189), 206,578
+(190), 310,970 (191), 466,455 (192), 466,581 (201) and 237,090 (206). At length 192 every
+weight is divisible by 4, the all-ones word is in the code, and the weight enumerator is
+symmetric.
+
+The three binary optima have these weight distributions (weight:count):
+[206,9,100]  100:327, 104:58, 108:94, 112:5, 116:7, 124:20
+[210,9,102]  102:282, 104:103, 110:78, 112:21, 118:6, 120:1, 126:18, 128:2
+[213,9,104]  104:385, 112:99, 120:7, 128:20
+

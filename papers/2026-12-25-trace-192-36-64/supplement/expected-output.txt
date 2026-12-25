@@ -1,0 +1,158 @@
+== 0. Versions
+   Linux x86_64; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; Python 3.12.3
+   nauty 2.8.8+ds-5
+== 1. Tables 2 and 3: character sums and witnesses (Appendix A)
+trace family: 65535 cases with Z = 0, 196608 with Z != 0
+Z=0  c=0 max 64 weight 64: B=0 C=1 E=1 J=0 Z=0 u=t^54 v=0
+Z=0  c=1 max 64 weight 64: B=0 C=0 E=1 J=1 Z=0 u=1 v=t^43
+Z=0  c=2 max 64 weight 64: B=0 C=0 E=1 J=t^9 Z=0 u=t^6 v=t^54
+Z=0  c=3 max 64 weight 64: B=0 C=t^6 E=1 J=t^45 Z=0 u=t^31 v=t^13
+Z=0  c=4 max 64 weight 64: B=0 C=0 E=1 J=t^27 Z=0 u=t^26 v=t^24
+Z=0  c=5 max 64 weight 64: B=0 C=1 E=1 J=t^54 Z=0 u=t^45 v=t^18
+Z=0  c=6 max 64 weight 64: B=0 C=t^27 E=1 J=t^18 Z=0 u=t^6 v=t^54
+Z=0  c=7 max 64 weight 64: B=1 C=0 E=1 J=t^54 Z=0 u=t^18 v=t^27
+Z!=0 c=0 max 84 weight 54: B=t^1 C=0 E=0 J=t^18 Z=t^42 u=0 v=0
+Z!=0 c=1 max 84 weight 54: B=t^30 C=t^61 E=1 J=t^27 Z=t^42 u=t^26 v=t^42
+Z!=0 c=2 max 84 weight 54: B=t^12 C=t^49 E=1 J=1 Z=t^21 u=t^53 v=t^29
+Z!=0 c=3 max 76 weight 58: B=t^13 C=t^61 E=1 J=t^9 Z=1 u=t^20 v=t^6
+Z!=0 c=4 max 84 weight 54: B=t^39 C=t^46 E=1 J=t^9 Z=1 u=t^15 v=t^20
+Z!=0 c=5 max 76 weight 58: B=t^2 C=0 E=1 J=t^54 Z=t^21 u=t^18 v=t^9
+Z!=0 c=6 max 76 weight 58: B=t^2 C=t^14 E=1 J=t^54 Z=t^42 u=t^30 v=t^12
+Z!=0 c=7 max 76 weight 58: B=t^7 C=t^1 E=1 J=t^18 Z=t^42 u=t^1 v=t^10
+   same as walsh_cert-output.txt (Appendix A)
+Z=0  c=0: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=1: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=2: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=3: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=4: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=5: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=6: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z=0  c=7: rebuilt word of length 192 has weight 64 (expected 64) OK
+Z!=0 c=0: rebuilt word of length 192 has weight 54 (expected 54) OK
+Z!=0 c=1: rebuilt word of length 192 has weight 54 (expected 54) OK
+Z!=0 c=2: rebuilt word of length 192 has weight 54 (expected 54) OK
+Z!=0 c=3: rebuilt word of length 192 has weight 58 (expected 58) OK
+Z!=0 c=4: rebuilt word of length 192 has weight 54 (expected 54) OK
+Z!=0 c=5: rebuilt word of length 192 has weight 58 (expected 58) OK
+Z!=0 c=6: rebuilt word of length 192 has weight 58 (expected 58) OK
+Z!=0 c=7: rebuilt word of length 192 has weight 58 (expected 58) OK
+16 witnesses, 0 wrong
+== 2. All maximizing choices (walsh_cert --all)
+   same as walsh_cert-all.txt
+   13344 with Z = 0 (6048 with E=0, 7296 with E=1), 60 with Z != 0
+   words of weight 64 in C_192: 759 + 6048 + 63 * 7296 = 466455
+== 3. Rebuild from formula (3.1), compare with the stored matrices
+2_189_33 rank 33 sha256 edd05503ab4cd6383a2e5296388fc79c06ecc7842b1c75f0db872ab697806241
+2_190_34 rank 34 sha256 2ffe74a67ccaeae1ec1b0ec7a1bdab5e645b7971c6211afee9811280984949be
+2_191_35 rank 35 sha256 979c3ad70e890ad0a12a707d79dcd6c97fbb5f9db8bfa30e6b01973345e73a10
+2_192_36 rank 36 sha256 11eb9c00967b44d251ef83b62c556fd86954cc8963adba6360a8bbfee619b1ba
+2_201_37 rank 37 sha256 6aaf52f442a6a5d8b71d1602538321a20f036f9de4de9af74808e5a9d4981e45
+2_206_38 rank 38 sha256 6a76ce2099ed0a7f7b671ddea9f300847a9d8c076989b7378729b97ef7ec557e
+[189,33] rank mine 33 theirs 33 stacked 60: DIFFERENT
+[190,34] rank mine 34 theirs 34 stacked 34: SAME CODE
+[191,35] rank mine 35 theirs 35 stacked 35: SAME CODE
+[192,36] rank mine 36 theirs 36 stacked 36: SAME CODE
+[201,37] rank mine 37 theirs 37 stacked 37: SAME CODE
+[206,38] rank mine 38 theirs 38 stacked 38: SAME CODE
+   (the stored [189,33] file lists its coordinates in another order; step 7 shows the same weight distribution)
+== 4. Remark 3.2: maps of the coordinates that preserve C_192, pair counts of weight-64 words, automorphism group
+maps preserving C_192: 378
+by (sigma, k): [(((0, 1, 2), 0), 63), (((0, 1, 2), 3), 63), (((1, 2, 0), 1), 63), (((1, 2, 0), 4), 63), (((2, 0, 1), 2), 63), (((2, 0, 1), 5), 63)]
+466455 words of weight 64; values [50901, 51093, 52061]; pairs not as stated: 0
+1. translations preserving C_192: 63 of 63
+2. block permutations fixing every triple that preserve C_192: 0 of 5
+3. transvection of SL(2,8) on the triples, with the 6 block permutations: 0 preserve C_192
+3. transvection of SL(3,4) on the triples, with the 6 block permutations: 0 preserve C_192
+   Traces: permutations of the coordinates preserving the 466455 words of weight 64: 24192
+== 5. Section 6: the multipliers replaced by 1
+   untwisted: max M_c with Z = 0: 96 96 96 80 96 80 80 96
+   untwisted [192,36]: n=192 k=36 total=68719476736 (2^k=68719476736) zero_words=1 d=48
+   untwisted [192,36]: dist 48:1407 56:3780 60:58464 64:534117 68:3913056 72:37660980 76:236573568 80:1110073041 84:3567475072 88:8078095368
+   untwist-E: max M_c with Z = 0: 96 72 72 72 72 72 72 72
+   untwist-E [192,36]: n=192 k=36 total=68719476736 (2^k=68719476736) zero_words=1 d=48
+   untwist-E [192,36]: dist 48:882 60:21420 64:374979 68:4091724 72:37480128 76:244106352 80:1094973390 84:3564818992 88:8080849728 92:13474
+   untwist-J: max M_c with Z = 0: 96 96 96 80 96 80 80 96
+   untwist-J [192,36]: n=192 k=36 total=68719476736 (2^k=68719476736) zero_words=1 d=48
+   untwist-J [192,36]: dist 48:336 56:3024 60:14112 64:439239 68:3967488 72:38667216 76:238321440 80:1105696368 84:3548413792 88:8134570080 
+== 6. Section 6: the agent's quadratic family, m = 3, 5, 6
+   m=3: n=24 k=12 total=4096 (2^k=4096) zero_words=1 d=8
+   m=3: dist 8:759 12:2576 16:759 24:1
+   m=5: n=96 k=23 total=8388608 (2^k=8388608) zero_words=1 d=32
+   m=5: dist 32:15255 36:126976 40:749952 44:1904640 48:2794960 52:1904640 56:749952 60:126976 64:15255 96:1
+   m=6: n=192 k=30 total=1073741824 (2^k=1073741824) zero_words=1 d=64
+   m=6: dist 64:6807 68:112896 72:526848 76:3048192 80:20490624 84:47063296 88:145184256 92:177316608 96:286242768 100:177316608 104:145184256 108:47063296 112:20490624 116:3048192 120:526848 124:112896 128:6807 192:1
+== 7. Full enumeration of every code
+rebuilt 189: n=189 k=33 total=8589934592 (2^k=8589934592) zero_words=1 d=64
+rebuilt 189: dist 64:135702 68:997164 72:9568104 76:51900156 80:217340928 84:621278028 88:1281088872 92:1851385788 96:1961372448 100:1438175844 104:771753528 108:289917460 112:78412320 116:14416164 120:2016504 124:158004 128:17577
+2_189_33_d64.json: n=189 k=33 total=8589934592 (2^k=8589934592) zero_words=1 d=64
+2_189_33_d64.json: dist 64:135702 68:997164 72:9568104 76:51900156 80:217340928 84:621278028 88:1281088872 92:1851385788 96:1961372448 100:1438175844 104:771753528 108:289917460 112:78412320 116:14416164 120:2016504 124:158004 128:17577
+2_190_34_d64.json: n=190 k=34 total=17179869184 (2^k=17179869184) zero_words=1 d=64
+2_190_34_d64.json: dist 64:206578 68:1554336 72:15427104 76:86367456 80:375600960 84:1113596064 88:2386053600 92:3589885152 96:3964291128 100:3035804128 104:1705344480 108:671851936 112:190923264 116:36935136 120:5513760 124:463008 128:51093
+2_191_35_d64.json: n=191 k=35 total=34359738368 (2^k=34359738368) zero_words=1 d=64
+2_191_35_d64.json: dist 64:310970 68:2416512 72:24783360 76:143353728 80:646371936 84:1987848576 88:4424609280 92:6926012800 96:7970128488 100:6371931776 104:3743900160 108:1546104448 112:461694240 116:93921408 120:14870016 124:1325184 128:155485
+2_192_36_d64.json: n=192 k=36 total=68719476736 (2^k=68719476736) zero_words=1 d=64
+2_192_36_d64.json: dist 64:466455 68:3741696 72:39653376 76:237275136 80:1108066176 84:3533953024 88:8168509440 92:13297944576 96:15940256976 100:13297944576 104:8168509440 108:3533953024 112:1108066176 116:237275136 120:39653376 124:3741696 128:466455 192:1
+2_201_37_d64.json: n=201 k=37 total=137438953472 (2^k=137438953472) zero_words=1 d=64
+2_201_37_d64.json: dist 64:466581 66:700 68:3745980 70:17556 72:39731693 74:300510 76:238438494 78:3677436 80:1119532701 82:30896145 84:3613381828 86:182076426 88:8559010215 90:759523989 92:14663064150 94:2250389508 96:19347915573 98:4757833395 100:19393147200 102:7203567854 104:15989341305 106:7820831865 108:10737520878 110:6095202624 112:5865899571 114:3407658597 116:2487664644 118:1365119574 120:799177365 122:390500775 124:185818122 126:79428804 128:31362600 130:11466525 132:3677436 134:1163358 136:300510 138:78317 140:17556 142:4284 144:700 146:126 192:1
+2_206_38_d64.json: n=206 k=38 total=274877906944 (2^k=274877906944) zero_words=1 d=64
+2_206_38_d64.json: dist 64:237090 66:231843 68:1934520 70:1872696 72:20472774 74:20317083 76:124908210 78:126889308 80:604122351 82:631031835 84:2083459896 86:2235008818 88:5532050727 90:6086533005 92:11403286590 94:12741185232 96:19201113225 98:21235619727 100:25765201140 102:27429054870 104:27549143307 106:27544357323 108:22551655798 110:20878608660 112:13818683655 114:11785858497 116:6205329360 118:4878473022 120:2019478797 122:1470248871 124:469966770 126:318290616 128:78069624 130:49484841 132:9071244 134:5451138 136:723579 138:412902 140:43176 142:22344 144:1638 146:840 194:1
+2_206_9_d100.json: n=206 k=9 total=512 (2^k=512) zero_words=1 d=100
+2_206_9_d100.json: dist 100:327 104:58 108:94 112:5 116:7 124:20
+2_210_9_d102.json: n=210 k=9 total=512 (2^k=512) zero_words=1 d=102
+2_210_9_d102.json: dist 102:282 104:103 110:78 112:21 118:6 120:1 126:18 128:2
+2_213_9_d104.json: n=213 k=9 total=512 (2^k=512) zero_words=1 d=104
+2_213_9_d104.json: dist 104:385 112:99 120:7 128:20
+4_176_6_d128.json: n=176 k=6 total=4096 d=128
+4_176_6_d128.json: dist 128:2343 136:1536 144:120 152:96
+== 8. Digests
+README.txt: OK
+aut_group.py: OK
+aut_maps.py: OK
+build_family.py: OK
+codes/2_189_33_d64.g: OK
+codes/2_189_33_d64.json: OK
+codes/2_189_33_d64.m: OK
+codes/2_190_34_d64.g: OK
+codes/2_190_34_d64.json: OK
+codes/2_190_34_d64.m: OK
+codes/2_191_35_d64.g: OK
+codes/2_191_35_d64.json: OK
+codes/2_191_35_d64.m: OK
+codes/2_192_36_d64.g: OK
+codes/2_192_36_d64.json: OK
+codes/2_192_36_d64.m: OK
+codes/2_201_37_d64.g: OK
+codes/2_201_37_d64.json: OK
+codes/2_201_37_d64.m: OK
+codes/2_206_38_d64.g: OK
+codes/2_206_38_d64.json: OK
+codes/2_206_38_d64.m: OK
+codes/2_206_9_d100.g: OK
+codes/2_206_9_d100.json: OK
+codes/2_206_9_d100.m: OK
+codes/2_210_9_d102.g: OK
+codes/2_210_9_d102.json: OK
+codes/2_210_9_d102.m: OK
+codes/2_213_9_d104.g: OK
+codes/2_213_9_d104.json: OK
+codes/2_213_9_d104.m: OK
+codes/4_176_6_d128.g: OK
+codes/4_176_6_d128.json: OK
+codes/4_176_6_d128.m: OK
+compare.py: OK
+constructions-agent.txt: OK
+enum3.c: OK
+enum_q4.py: OK
+gf64.py: OK
+kim_extract.py: OK
+mkgap.py: OK
+pairs64.c: OK
+pairs_check.py: OK
+quad_family.py: OK
+tomat.py: OK
+verify.sh: OK
+w64list.c: OK
+walsh_cert-all.txt: OK
+walsh_cert-output.txt: OK
+walsh_cert.c: OK
+witness_check.py: OK

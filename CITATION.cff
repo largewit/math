@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these codes, please cite the report."
+title: "Linear codes from Largewit Research"
+authors:
+  - name: "Largewit Research"
+    email: team@largewit.com
+    website: "https://largewit.com"
+license: CC-BY-4.0
+repository-code: "https://github.com/largewit/linear-codes"
+preferred-citation:
+  type: report
+  title: "Trace polynomials and switched point sets: a binary [192,36,64] code family and four exact minimum distances"
+  authors:
+    - name: "Largewit Research"
+  institution:
+    name: "Largewit Research"
+  date-published: 2026-12-25
+  version: "1.0"
+  doi: "10.5281/zenodo.25623121"
+  url: "https://doi.org/10.5281/zenodo.25623121"
