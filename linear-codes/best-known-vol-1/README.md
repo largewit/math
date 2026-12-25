@@ -34,7 +34,7 @@ Exact values now known: [206, 9, 100], [210, 9, 102] and [213, 9, 104] over GF(2
 
 ## Files
 
-- [entries.csv](entries.csv): one row per entry: `q`, `n`, `k`, the new lower bound `d`, the previous lower bound, the upper bound, the code it comes from, and how. Most entries come from their code directly. The others follow by standard modifications, applied in the order of the columns: `shorten` s times gives [n−s, k−s, d], `drop_rows` r gives the subcode [n, k−r, d], `puncture` p times gives [n−p, k, d−p], `add_zero_columns` z gives [n+z, k, d], and `add_parity_bit` gives [n+1, k, d+1] for a binary code with odd d. `sent_to_codetables` is the date we sent the entry to the maintainer of the tables.
+- [entries.csv](entries.csv): one row per entry: `q`, `n`, `k`, the new lower bound `d`, the previous lower bound, the upper bound, the code it comes from, and how. Most entries come from their code directly. The others follow by standard modifications, applied in the order of the columns: `shorten` s times gives [n−s, k−s, d], `drop_rows` r gives the subcode [n, k−r, d], `puncture` p times gives [n−p, k, d−p], `add_zero_columns` z gives [n+z, k, d], and `add_parity_bit` gives [n+1, k, d+1] for a binary code with odd d. `sent_to_codetables` is the date we sent the entry to the maintainer of the tables, empty if not sent yet.
 - [codes.csv](codes.csv): the 1,116 codes.
 - [codes/](codes/): each code three times with the same generator matrix: `.json` (`q`, `n`, `k`, `d` and `matrix`, one list per row), `.g` for [GAP](https://www.gap-system.org) and `.m` for [Magma](http://magma.maths.usyd.edu.au).
 - [credits.md](credits.md): entries our searches reached where someone else was first, and the sources we checked.
