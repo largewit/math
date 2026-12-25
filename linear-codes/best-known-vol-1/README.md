@@ -68,7 +68,7 @@ cc -O3 -march=native -fopenmp -o min_distance min_distance.c
 ./min_distance ../codes/GF3/120_8_73.json
 ```
 
-This takes seconds for most codes and hours for the largest. For those, Magma's `MinimumWeight` on the `.m` file, or GAP with the GUAVA package on the `.g` file, gives the same answer faster.
+This takes seconds for most codes and hours for the largest. For those, Magma's `MinimumWeight` on the `.m` file gives the same answer faster. GAP with the GUAVA package reads the `.g` files too.
 
 Our own checks: every minimum distance was computed exactly by two separately written programs, and they agree on all 1,116 codes. For most codes one program goes through every codeword and the other uses the Brouwer–Zimmermann method; the ten codes of paper 1 were also enumerated in full by the program in its supplement. The matrices here are the ones these programs checked.
 
