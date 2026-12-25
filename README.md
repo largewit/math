@@ -1,6 +1,6 @@
 # Linear codes from Largewit Research
 
-New records for the tables of best known linear codes, with the codes, the proofs and one command that checks everything.
+New records for the tables of best known linear codes, with the codes, the proofs and one command that repeats the computations.
 
 ## A binary [192,36,64] code family and four exact minimum distances
 
