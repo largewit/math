@@ -2,7 +2,7 @@
 
 ## Reached first by others
 
-Our searches also reached the entries below, but someone else had already published a code at least as good. They are not counted in the 1,884 entries of this release.
+Our searches also reached the entries below, but someone else had already published a code at least as good. They are not counted in the 1,886 entries of this release.
 
 Seven were in our first email to codetables.de on December 23, 2026, and had been posted a few days earlier:
 

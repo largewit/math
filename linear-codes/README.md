@@ -4,15 +4,15 @@ New records for the tables of best known linear codes at [codetables.de](https:/
 
 ## Best Known, Vol. 1
 
-December 2026 · [Folder](best-known-vol-1/) · [Article](https://largewit.com/research/best-known-linear-codes)
+December 2026 · [Folder](best-known-vol-1/) · [Zenodo, DOI 10.5281/zenodo.25636039](https://doi.org/10.5281/zenodo.25636039) · [Article](https://largewit.com/research/best-known-linear-codes)
 
-For **1,884 entries** of the tables, a linear code with a larger minimum distance than the best previously known, over GF(2), GF(3), GF(4), GF(5), GF(7), GF(8) and GF(9). 558 entries go up by 2 to 4, and four reach the upper bound, so their exact value is now known. All 1,114 codes are given as generator matrices, with a list of the entries each one gives and a script that checks the list in a second or two. AI agents found the codes; two separately written programs computed every minimum distance. See [best-known-vol-1/README.md](best-known-vol-1/README.md).
+For **1,886 entries** of the tables, a linear code with a larger minimum distance than the best previously known, over GF(2), GF(3), GF(4), GF(5), GF(7), GF(8) and GF(9). 560 entries go up by 2 to 4, and four reach the upper bound, so their exact value is now known. All 1,116 codes are given as generator matrices, with a list of the entries each one gives and a script that checks the list in a second or two. AI agents found the codes; two separately written programs computed every minimum distance. See [best-known-vol-1/README.md](best-known-vol-1/README.md).
 
 The ten records below, from paper 1, are the part with full proofs.
 
 ## Paper 1: a binary [192,36,64] code family and four exact minimum distances
 
-25 December 2026 · [Paper (PDF)](papers/2026-12-25-trace-192-36-64/Largewit-Research-trace-192-36-64-v1.0.pdf) · [Zenodo, DOI 10.5281/zenodo.25623121](https://doi.org/10.5281/zenodo.25623121) 
+25 December 2026 · [Paper (PDF)](papers/2026-12-25-trace-192-36-64/Largewit-Research-trace-192-36-64-v1.0.pdf) · [Zenodo, DOI 10.5281/zenodo.25623121](https://doi.org/10.5281/zenodo.25623121)
 
 | Code | Field | Previous best | New |
 |---|---|---|---|
